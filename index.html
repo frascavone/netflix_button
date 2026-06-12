@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Netflix button</title>
+	</head>
+	<style>
+		body {
+			margin: 0;
+			box-sizing: border-box;
+			background: black;
+			display: flex;
+			flex-direction: column;
+			width: 100dvw;
+			min-height: 100dvh;
+			padding: 1.75rem;
+		}
+
+		#start_animation_btn {
+			width: 10rem;
+			margin: auto;
+			padding: 0.5rem;
+			border-radius: 8px;
+		}
+
+		#container {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			justify-content: center;
+			align-items: center;
+		}
+
+		#next_episode_btn {
+			position: relative;
+			border-radius: 16px;
+			overflow: hidden;
+			border: none;
+			background-color: #222222;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.35rem 0.75rem;
+			z-index: 1;
+			color: white;
+			font-size: 1rem;
+			svg,
+			span {
+				color: white;
+				mix-blend-mode: difference;
+			}
+		}
+
+		#progress {
+			position: absolute;
+			inset: 0;
+			background-color: white;
+			z-index: 0;
+			transform: translateX(-100%);
+		}
+
+		#progress.loaded {
+			transform: none;
+		}
+	</style>
+	<body>
+		<button id="start_animation_btn">Avvia animazione</button>
+		<div id="container">
+			<button id="next_episode_btn">
+				<div id="progress"></div>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="currentColor"
+					class="icon icon-tabler icons-tabler-filled icon-tabler-player-play"
+				>
+					<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+					<path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
+				</svg>
+				<span>Prossimo episodio</span>
+			</button>
+		</div>
+		<script>
+			const startAnimationBtn = document.getElementById("start_animation_btn");
+			const progress = document.getElementById("progress");
+
+			const toggleAnimation = (durationSec = 5) => {
+				if (progress.classList.contains("loaded")) {
+					startAnimationBtn.textContent = "Avvia animazione";
+					progress.style.visibility = "hidden";
+					progress.style.transition = "none";
+					progress.classList.remove("loaded");
+				} else {
+					progress.style.visibility = "visible";
+					progress.style.transition = `transform ${durationSec}s linear`;
+					startAnimationBtn.textContent = "Reset";
+					progress.classList.add("loaded");
+					progress.addEventListener("transitionend", onAnimationEnd);
+				}
+			};
+
+			const onAnimationEnd = () => {
+				console.log("ANIMAZIONE FINITA");
+			};
+
+			startAnimationBtn.addEventListener("click", () => toggleAnimation());
+		</script>
+	</body>
+</html>
